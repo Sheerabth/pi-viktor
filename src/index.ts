@@ -108,30 +108,14 @@ async function buildSeed(msg: any, pre = ""): Promise<string> {
 async function runPi(msg: any, pre = "") {
   const seed = await buildSeed(msg, pre);
   try {
-    const ch: any = msg.channel;
-    // Pi owns delivery via direct Discord API calls. Bot gates, types, logs.
-    let settled = false;
-    // Typing indicator ⟺ not settled.
-    const keepTyping = async () => {
-      while (!settled) {
-        try {
-          await ch.sendTyping?.();
-        } catch { /* ignore */ }
-        for (let i = 0; i < 8 && !settled; i++) await new Promise((r) => setTimeout(r, 1000));
-      }
-    };
-    const typingP = keepTyping();
+    // Pi owns delivery via direct Discord API calls. Bot gates and logs.
     let res: { text: string; posted: boolean };
     try {
       res = await pi.ask(seed);
     } catch (e: any) {
-      settled = true;
-      await typingP;
       console.log(`[PI-ERR][${msg.channelId}] ${e?.message ?? e}`);
       return;
     }
-    settled = true;
-    await typingP;
     if (res.posted || pi.sentCount > 0) {
       console.log(`[SENT x${pi.sentCount}][${msg.channelId}] ${msg.author.username}: ${msg.content.slice(0, 120)}`);
     } else {
