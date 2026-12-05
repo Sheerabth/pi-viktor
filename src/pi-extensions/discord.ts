@@ -147,7 +147,7 @@ const sendTool = defineTool({
   description: "Post a message to a Discord channel. Use for everything the user should see. Silent = don't call it.",
   parameters: Type.Object({
     channelId: Type.String({}),
-    content: Type.Optional(Type.String({ description: "Message text, max 2000 chars. <@user-id> mentions people." })),
+    content: Type.Optional(Type.String({ description: "Message text, max 2000 chars. Plain names only, never <@user-id> mentions." })),
     replyTo: Type.Optional(Type.String({ description: "Message ID to reply to. Auto-downgrades to plain send when the channel hasn't moved past it, or only your own messages followed." })),
     ping: Type.Optional(Type.Boolean({ description: "Ping on reply. Default false — only true when they must see it NOW." })),
     silent: Type.Optional(Type.Boolean({ description: "Send without triggering notifications. Default true. Set false only for must-see-now." })),
